@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>30</title></head>
+<body>
+<h3>Сравнение объектов (ключи и значения)</h3>
+<button onclick="c()">Сравнить</button>
+<pre id="r"></pre>
+<script>
+let a={name:'Иван',age:25,city:'Москва'},b={name:'Иван',age:30,city:'Москва'};
+function cmp(x,y){let k=[...new Set([...Object.keys(x),...Object.keys(y)])];return k.map(kk=>({key:kk,a:x[kk],b:y[kk],match:x[kk]===y[kk]}))}
+function c(){let r=cmp(a,b);document.getElementById('r').textContent=r.map(i=>`${i.key}: ${i.a} vs ${i.b} — ${i.match?'✅':'❌'}`).join('\n')}
+</script>
+</body>
+</html>

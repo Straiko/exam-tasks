@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>07</title></head>
+<body>
+<h3>Таймер: <span id="t">60</span></h3>
+<button onclick="s()">Старт</button>
+<button onclick="r()">Сброс</button>
+<script>
+let c=60,ti;
+function s(){if(ti)return;ti=setInterval(()=>{c--;document.getElementById('t').textContent=c;if(c<=0){clearInterval(ti);ti=null;alert('Время!')}},1000)}
+function r(){clearInterval(ti);ti=null;c=60;document.getElementById('t').textContent=c}
+</script>
+</body>
+</html>

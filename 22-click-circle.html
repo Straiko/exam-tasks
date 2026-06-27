@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>22</title><style>
+.c{position:fixed;width:50px;height:50px;border-radius:50%;background:red;pointer-events:none;transform:translate(-50%,-50%);animation:f 1s forwards}
+@keyframes f{to{opacity:0;transform:translate(-50%,-50%)scale(2)}}
+</style></head>
+<body>
+<h3>Кликните — появится круг на 1 сек</h3>
+<script>
+document.addEventListener('click',e=>{let c=document.createElement('div');c.className='c';c.style.left=e.clientX+'px';c.style.top=e.clientY+'px';document.body.appendChild(c);setTimeout(()=>c.remove(),1000)})
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>10</title></head>
+<body>
+<h3>Корзина</h3>
+<p>Ноутбук 45000₽ <button onclick="a('Ноут',45000)">+</button></p>
+<p>Мышь 1500₽ <button onclick="a('Мышь',1500)">+</button></p>
+<p>Клава 3500₽ <button onclick="a('Клава',3500)">+</button></p>
+<pre id="r"></pre>
+<h4 id="t">Сумма: 0₽</h4>
+<script>
+let cart=[];
+function a(n,p){let x=cart.find(i=>i.n===n);x?x.q++:cart.push({n,p,q:1});render()}
+function render(){document.getElementById('r').textContent=JSON.stringify(cart);let s=cart.reduce((sum,i)=>sum+i.p*i.q,0);let d=s>5000?s*0.15:0;document.getElementById('t').textContent=`Сумма: ${s}₽ ${d?', скидка 15%: '+(s-d)+'₽':''}`}
+</script>
+</body>
+</html>

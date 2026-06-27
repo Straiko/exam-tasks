@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>05</title></head>
+<body>
+<h3>Фильтр (>18) и сортировка по имени</h3>
+<pre id="r"></pre>
+<script>
+let users=[{name:'Иван',age:25},{name:'Анна',age:17},{name:'Петр',age:30},{name:'Мария',age:16},{name:'Алексей',age:20},{name:'Ольга',age:19}];
+let r=users.filter(u=>u.age>18).sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+document.getElementById('r').textContent=JSON.stringify(r,null,2);
+</script>
+</body>
+</html>

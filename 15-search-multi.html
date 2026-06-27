@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>15</title></head>
+<body>
+<h3>Поиск по имени ИЛИ категории</h3>
+<input id="s" placeholder="Поиск..." oninput="r()">
+<ul id="l"></ul>
+<script>
+let items=[{name:'Ноутбук',cat:'Электроника'},{name:'Футболка',cat:'Одежда'},{name:'Смартфон',cat:'Электроника'},{name:'Книга',cat:'Книги'}];
+function search(arr,q){if(!q.trim())return arr;let l=q.toLowerCase();return arr.filter(i=>i.name.toLowerCase().includes(l)||i.cat.toLowerCase().includes(l))}
+function r(){let q=document.getElementById('s').value;document.getElementById('l').innerHTML=search(items,q).map(i=>`<li>${i.name} — ${i.cat}</li>`).join('')}
+r();
+</script>
+</body>
+</html>

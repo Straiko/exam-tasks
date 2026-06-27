@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>09</title><style>
+.ok{border-color:green!important}.bad{border-color:red!important}input{border:2px solid gray;display:block;margin:10px 0;padding:8px}
+</style></head>
+<body>
+<h3>Валидация</h3>
+<input id="e" placeholder="Email (@ и .)" oninput="c()">
+<input id="p" type="password" placeholder="Пароль (>8)" oninput="c()">
+<p id="m"></p>
+<script>
+function c(){let e=document.getElementById('e'),p=document.getElementById('p'),ek=e.value.includes('@')&&e.value.includes('.'),pk=p.value.length>8;e.className=e.value?(ek?'ok':'bad'):'';p.className=p.value?(pk?'ok':'bad'):'';document.getElementById('m').textContent=ek&&pk?'OK':'Неверно'}
+</script>
+</body>
+</html>

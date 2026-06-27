@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>17</title></head>
+<body>
+<h3 id="h">Нажмите Старт</h3>
+<button onclick="s()">Старт</button>
+<button onclick="t()">Стоп</button>
+<script>
+let q=['Первый шаг — самый трудный','Знание — сила','Повторение — мать учения','Век живи — век учись','Терпение и труд всё перетрут'],i=0,ti;
+function s(){if(ti)return;ti=setInterval(()=>{document.getElementById('h').textContent=q[i%q.length];i++},5000)}
+function t(){clearInterval(ti);ti=null}
+</script>
+</body>
+</html>

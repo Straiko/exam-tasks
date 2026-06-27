@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>28</title></head>
+<body>
+<h3>Переключатель</h3>
+<button id="btn" onclick="tg()">Купить</button>
+<p id="s">Не в корзине</p>
+<script>
+let inCart=false,locked=false;
+function tg(){if(locked)return;inCart=!inCart;let b=document.getElementById('btn');b.textContent=inCart?'В корзине':'Купить';document.getElementById('s').textContent=inCart?'В корзине':'Не в корзине';locked=true;b.disabled=true;setTimeout(()=>{locked=false;b.disabled=false},2000)}
+</script>
+</body>
+</html>

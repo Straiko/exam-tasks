@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>23</title></head>
+<body>
+<h3>Возраст по дате рождения</h3>
+<input type="date" id="b" onchange="c()">
+<p>Возраст: <b id="r"></b></p>
+<script>
+function c(){let b=new Date(document.getElementById('b').value);if(isNaN(b))return;let n=new Date(),a=n.getFullYear()-b.getFullYear(),m=n.getMonth()-b.getMonth();if(m<0||(m===0&&n.getDate()<b.getDate()))a--;document.getElementById('r').textContent=a+' лет'}
+</script>
+</body>
+</html>

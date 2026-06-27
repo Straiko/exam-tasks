@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>21</title></head>
+<body>
+<h3>Угадай число (1-100)</h3>
+<input id="g" type="number" min="1" max="100">
+<button onclick="c()">Проверить</button>
+<p id="h"></p>
+<button onclick="n()">Новая игра</button>
+<script>
+let s=Math.floor(Math.random()*100)+1;
+function c(){let g=parseInt(document.getElementById('g').value);document.getElementById('h').textContent=g===s?'Угадал!':g<s?'Больше':'Меньше'}
+function n(){s=Math.floor(Math.random()*100)+1;document.getElementById('h').textContent='';document.getElementById('g').value=''}
+</script>
+</body>
+</html>

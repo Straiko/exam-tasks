@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>01</title><style>
+.p {height:100vh;background-attachment:fixed;background:linear-gradient(red,blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:2em}
+.f {opacity:0;transform:translateY(30px);transition:.8s}
+.f.show{opacity:1;transform:translateY(0)}
+</style></head>
+<body>
+<div class="p">Параллакс</div>
+<div style="padding:40px">
+<h2 class="f">Появление при скролле</h2>
+<p class="f">Текст 1</p>
+<p class="f">Текст 2</p>
+</div>
+<div class="p">Ещё блок</div>
+<script>
+let o=new IntersectionObserver(e=>e.forEach(i=>i.isIntersecting&&i.target.classList.add('show')),{threshold:.2});
+document.querySelectorAll('.f').forEach(e=>o.observe(e));
+</script>
+</body>
+</html>

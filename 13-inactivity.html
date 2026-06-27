@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>13</title></head>
+<body>
+<h3>Неактивность (10 сек)</h3>
+<p>Статус: <span id="s">Активен</span> | Осталось: <span id="t">10</span>с</p>
+<script>
+let sec=10,ti;
+function r(){sec=10;document.getElementById('s').textContent='Активен';clearInterval(ti);ti=setInterval(t,1000)}
+function t(){sec--;document.getElementById('t').textContent=sec;if(sec<=0){clearInterval(ti);alert('Неактивен!');document.getElementById('s').textContent='Неактивен'}}
+['click','keydown','mousemove'].forEach(e=>document.addEventListener(e,r));r();
+</script>
+</body>
+</html>

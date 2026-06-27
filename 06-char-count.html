@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>06</title></head>
+<body>
+<h3>Подсчёт символов</h3>
+<input id="i" value="hello world" oninput="f()">
+<pre id="r"></pre>
+<script>
+function f(){let s=document.getElementById('i').value,c={};for(let ch of s)c[ch]=(c[ch]||0)+1;document.getElementById('r').textContent=JSON.stringify(c)}
+f();
+</script>
+</body>
+</html>

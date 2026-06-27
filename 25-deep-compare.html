@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>25</title></head>
+<body>
+<h3>Глубокое сравнение объектов</h3>
+<pre id="r"></pre>
+<script>
+function deepEq(a,b){if(a===b)return true;if(typeof a!=='object'||typeof b!=='object'||a===null||b===null)return false;let ka=Object.keys(a),kb=Object.keys(b);if(ka.length!==kb.length)return false;return ka.every(k=>kb.includes(k)&&deepEq(a[k],b[k]))}
+let o1={a:1,b:{c:2,d:[1,2,3]}},o2={a:1,b:{c:2,d:[1,2,3]}},o3={a:1,b:{c:2,d:[1,2,4]}};
+document.getElementById('r').textContent='o1===o2: '+deepEq(o1,o2)+'\no1===o3: '+deepEq(o1,o3);
+</script>
+</body>
+</html>

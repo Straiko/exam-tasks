@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>12</title></head>
+<body>
+<h3>Объединение без дубликатов (по id)</h3>
+<pre id="r"></pre>
+<script>
+let a=[{id:1,name:'Иван'},{id:2,name:'Мария'},{id:3,name:'Петр'}];
+let b=[{id:2,name:'Мария'},{id:3,name:'Петр Обн.'},{id:4,name:'Анна'}];
+function merge(x,y){let m=new Map();[...x,...y].forEach(i=>{if(!m.has(i.id))m.set(i.id,i)});return[...m.values()]}
+document.getElementById('r').textContent='A: '+JSON.stringify(a)+'\nB: '+JSON.stringify(b)+'\n\nРезультат:\n'+JSON.stringify(merge(a,b),null,2);
+</script>
+</body>
+</html>

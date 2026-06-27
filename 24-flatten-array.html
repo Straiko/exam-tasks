@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>24</title></head>
+<body>
+<h3>Выравнивание массива (без .flat())</h3>
+<pre id="r"></pre>
+<script>
+function flatten(arr){let r=[];arr.forEach(i=>{Array.isArray(i)?r.push(...flatten(i)):r.push(i)});return r}
+let n=[1,[2,[3,4],5],6,[7,8]];
+document.getElementById('r').textContent='Было: '+JSON.stringify(n)+'\nСтало: '+JSON.stringify(flatten(n));
+</script>
+</body>
+</html>

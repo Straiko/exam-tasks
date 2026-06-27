@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>29</title></head>
+<body>
+<h3>Таймер: <span id="d">0</span></h3>
+<button onclick="t.start()">Старт</button>
+<button onclick="t.stop()">Стоп</button>
+<button onclick="t.reset()">Сброс</button>
+<script>
+let t={c:0,ti:null,el:document.getElementById('d'),start(){if(this.ti)return;this.ti=setInterval(()=>{this.c++;this.el.textContent=this.c},1000)},stop(){clearInterval(this.ti);this.ti=null},reset(){this.stop();this.c=0;this.el.textContent=0}}
+</script>
+</body>
+</html>

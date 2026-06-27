@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>27</title><style>
+.dark{background:#222;color:#fff}.light{background:#fff;color:#000}body{transition:.3s;padding:40px}
+</style></head>
+<body id="b" class="light">
+<h3>Тема: <span id="t">светлая</span></h3>
+<button onclick="tg()">Переключить</button>
+<script>
+function tg(){let b=document.getElementById('b');b.className=b.className==='light'?'dark':'light';document.getElementById('t').textContent=b.className==='light'?'светлая':'тёмная';localStorage.setItem('theme',b.className)}
+let s=localStorage.getItem('theme');if(s){document.getElementById('b').className=s;document.getElementById('t').textContent=s==='light'?'светлая':'тёмная'}
+</script>
+</body>
+</html>

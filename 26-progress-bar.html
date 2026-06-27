@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>26</title><style>
+#b{position:fixed;top:0;left:0;height:5px;background:red;width:0%}body{height:2000px}
+</style></head>
+<body>
+<div id="b"></div>
+<h3>Скролльте — полоска заполняется</h3>
+<script>
+window.addEventListener('scroll',()=>{let h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('b').style.width=window.scrollY/h*100+'%'})
+</script>
+</body>
+</html>

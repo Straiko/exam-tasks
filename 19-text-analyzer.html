@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>19</title></head>
+<body>
+<h3>Анализ текста</h3>
+<textarea id="t" rows="4" cols="40" oninput="a()">Привет мир! Это тест.</textarea>
+<p>Символов: <span id="c">0</span> | Слов: <span id="w">0</span></p>
+<script>
+function a(){let t=document.getElementById('t').value;document.getElementById('c').textContent=t.length;document.getElementById('w').textContent=t.trim()?t.trim().split(/\s+/).length:0}
+a();
+</script>
+</body>
+</html>

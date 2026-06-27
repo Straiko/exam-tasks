@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>18</title></head>
+<body>
+<h3>Пагинация (по 5)</h3>
+<div id="l"></div>
+<button onclick="p(-1)">←</button> <span id="n">1</span> <button onclick="p(1)">→</button>
+<script>
+let data=Array.from({length:23},(_,i)=>`Элемент ${i+1}`),page=1;
+function render(){let s=(page-1)*5;document.getElementById('l').innerHTML=data.slice(s,s+5).map(d=>`<p>${d}</p>`).join('');document.getElementById('n').textContent=page}
+function p(d){let m=Math.ceil(data.length/5);if(page+d>=1&&page+d<=m){page+=d;render()}}
+render();
+</script>
+</body>
+</html>

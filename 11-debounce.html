@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>11</title></head>
+<body>
+<h3>Debounce (500ms)</h3>
+<input id="i" placeholder="Печатайте...">
+<p>Результат: <span id="r"></span></p>
+<script>
+function debounce(fn,ms){let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms)}}
+let d=debounce(v=>document.getElementById('r').textContent=v,500);
+document.getElementById('i').addEventListener('input',e=>d(e.target.value));
+</script>
+</body>
+</html>

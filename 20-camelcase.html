@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>20</title></head>
+<body>
+<h3>CamelCase</h3>
+<input id="i" value="my-short-string" oninput="c()">
+<p><b id="r">myShortString</b></p>
+<script>
+function c(){document.getElementById('r').textContent=document.getElementById('i').value.replace(/[-_\s]+(.)?/g,(_,c)=>c?c.toUpperCase():'')||'(пусто)'}
+c();
+</script>
+</body>
+</html>
