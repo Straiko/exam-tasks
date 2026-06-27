@@ -3,57 +3,460 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>30 практических заданий</title>
+<title>30 практических заданий — коды</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#f0f2f5;padding:30px}
-h1{text-align:center;margin-bottom:8px;color:#333}
-p.desc{text-align:center;color:#666;margin-bottom:30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;max-width:1200px;margin:0 auto}
-.card{background:#fff;border-radius:10px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.08);transition:.2s;border-left:4px solid #667eea}
-.card:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.12)}
-.card .num{font-size:12px;color:#667eea;font-weight:bold}
-.card h3{font-size:15px;margin:4px 0 8px;color:#333}
-.card a{display:inline-block;padding:6px 16px;background:#667eea;color:#fff;border-radius:6px;text-decoration:none;font-size:13px;transition:.2s}
-.card a:hover{background:#5a6fd6}
+body{font-family:'Courier New',monospace;background:#fff;padding:20px}
+h1{font-size:20px;text-align:center;margin-bottom:16px}
+.t{background:#f8f8f8;border:1px solid #ccc;border-radius:6px;margin-bottom:10px;overflow:hidden}
+.t h2{font-size:14px;background:#333;color:#fff;padding:6px 12px;margin:0}
+pre{font-size:10px;line-height:1.3;padding:10px 12px;overflow:auto;white-space:pre;tab-size:2;background:#fff}
+@media print{.t{break-inside:avoid}}
 </style>
 </head>
 <body>
-<h1>30 практических заданий</h1>
-<p class="desc">HTML + CSS + JavaScript — открой задание и посмотри как работает</p>
-<div class="grid">
+<h1>30 практических заданий — полные коды HTML</h1>
+<div class="t"><h2>01 — Параллакс / Плавное появление при скролле</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;01&lt;/title&gt;&lt;style&gt;
+.p {height:100vh;background-attachment:fixed;background:linear-gradient(red,blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:2em}
+.f {opacity:0;transform:translateY(30px);transition:.8s}
+.f.show{opacity:1;transform:translateY(0)}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;div class="p"&gt;Параллакс&lt;/div&gt;
+&lt;div style="padding:40px"&gt;
+&lt;h2 class="f"&gt;Появление при скролле&lt;/h2&gt;
+&lt;p class="f"&gt;Текст 1&lt;/p&gt;
+&lt;p class="f"&gt;Текст 2&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="p"&gt;Ещё блок&lt;/div&gt;
+&lt;script&gt;
+let o=new IntersectionObserver(e=&gt;e.forEach(i=&gt;i.isIntersecting&amp;&amp;i.target.classList.add('show')),{threshold:.2});
+document.querySelectorAll('.f').forEach(e=&gt;o.observe(e));
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="t"><h2>02 — Градиентная рамка (border-image)</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;02&lt;/title&gt;&lt;style&gt;
+.b{border:5px solid;border-image:linear-gradient(red,blue)1;width:200px;padding:30px;margin:40px auto;text-align:center}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;div class="b"&gt;&lt;h2&gt;Рамка-градиент&lt;/h2&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="t"><h2>03 — Адаптивное видео 16:9</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;03&lt;/title&gt;&lt;style&gt;
+.w{max-width:560px;margin:auto}.v{position:relative;width:100%;padding-top:56.25%;background:#000}.v iframe{position:absolute;top:0;left:0;width:100%;height:100%}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;div class="w"&gt;&lt;h2&gt;Видео 16:9&lt;/h2&gt;&lt;div class="v"&gt;&lt;iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen&gt;&lt;/iframe&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="t"><h2>04 — Размытие фона под модальным окном</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;04&lt;/title&gt;&lt;style&gt;
+#c{transition:.3s}#c.blur{filter:blur(5px);pointer-events:none}#m{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;padding:40px;border-radius:12px;box-shadow:0 0 40px #00000050;z-index:10}#m.show{display:block}#o{display:none;position:fixed;inset:0;z-index:9}#o.show{display:block}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;button onclick="document.getElementById('m').classList.add('show');document.getElementById('o').classList.add('show');document.getElementById('c').classList.add('blur')"&gt;Открыть&lt;/button&gt;
+&lt;div id="o" onclick="document.getElementById('m').classList.remove('show');document.getElementById('o').classList.remove('show');document.getElementById('c').classList.remove('blur')"&gt;&lt;/div&gt;
+&lt;div id="m"&gt;&lt;h2&gt;Окно&lt;/h2&gt;&lt;p&gt;Фон размыт&lt;/p&gt;&lt;button onclick="document.getElementById('m').classList.remove('show');document.getElementById('o').classList.remove('show');document.getElementById('c').classList.remove('blur')"&gt;Закрыть&lt;/button&gt;&lt;/div&gt;
+&lt;div id="c"&gt;&lt;h1&gt;Контент&lt;/h1&gt;&lt;p&gt;Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip.&lt;/p&gt;&lt;p&gt;Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum.&lt;/p&gt;&lt;p&gt;Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.&lt;/p&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="t"><h2>05 — Фильтр массива (>18) и сортировка по имени</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;05&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h3&gt;Фильтр (&gt;18) и сортировка по имени&lt;/h3&gt;
+&lt;pre id="r"&gt;&lt;/pre&gt;
+&lt;script&gt;
+let users=[{name:'Иван',age:25},{name:'Анна',age:17},{name:'Петр',age:30},{name:'Мария',age:16},{name:'Алексей',age:20},{name:'Ольга',age:19}];
+let r=users.filter(u=&gt;u.age&gt;18).sort((a,b)=&gt;a.name.localeCompare(b.name,'ru'));
+document.getElementById('r').textContent=JSON.stringify(r,null,2);
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="t"><h2>06 — Подсчёт вхождений каждого символа</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;06&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h3&gt;Подсчёт символов&lt;/h3&gt;
+&lt;input id="i" value="hello world" oninput="f()"&gt;
+&lt;pre id="r"&gt;&lt;/pre&gt;
+&lt;script&gt;
+function f(){let s=document.getElementById('i').value,c={};for(let ch of s)c[ch]=(c[ch]||0)+1;document.getElementById('r').textContent=JSON.stringify(c)}
+f();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="t"><h2>07 — Таймер обратного отсчёта 60→0</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;07&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h3&gt;Таймер: &lt;span id="t"&gt;60&lt;/span&gt;&lt;/h3&gt;
+&lt;button onclick="s()"&gt;Старт&lt;/button&gt;
+&lt;button onclick="r()"&gt;Сброс&lt;/button&gt;
+&lt;script&gt;
+let c=60,ti;
+function s(){if(ti)return;ti=setInterval(()=&gt;{c--;document.getElementById('t').textContent=c;if(c&lt;=0){clearInterval(ti);ti=null;alert('Время!')}},1000)}
+function r(){clearInterval(ti);ti=null;c=60;document.getElementById('t').textContent=c}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="t"><h2>08 — Поиск по списку в реальном времени</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;08&lt;/title&gt;&lt;style&gt;.h{display:none}&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h3&gt;Поиск&lt;/h3&gt;
+&lt;input id="s" placeholder="Введите..." oninput="f()"&gt;
+&lt;ul id="l"&gt;
+&lt;li&gt;JavaScript&lt;/li&gt;&lt;li&gt;Python&lt;/li&gt;&lt;li&gt;Java&lt;/li&gt;&lt;li&gt;C++&lt;/li&gt;&lt;li&gt;Ruby&lt;/li&gt;
+&lt;li&gt;PHP&lt;/li&gt;&lt;li&gt;TypeScript&lt;/li&gt;&lt;li&gt;Go&lt;/li&gt;&lt;li&gt;Rust&lt;/li&gt;&lt;li&gt;Swift&lt;/li&gt;
+&lt;/ul&gt;
+&lt;script&gt;
+function f(){let q=document.getElementById('s').value.toLowerCase();document.querySelectorAll('#l li').forEach(e=&gt;e.classList.toggle('h',!e.textContent.toLowerCase().includes(q)))}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="t"><h2>09 — Валидация Email и пароля</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;09&lt;/title&gt;&lt;style&gt;
+.ok{border-color:green!important}.bad{border-color:red!important}input{border:2px solid gray;display:block;margin:10px 0;padding:8px}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h3&gt;Валидация&lt;/h3&gt;
+&lt;input id="e" placeholder="Email (@ и .)" oninput="c()"&gt;
+&lt;input id="p" type="password" placeholder="Пароль (&gt;8)" oninput="c()"&gt;
+&lt;p id="m"&gt;&lt;/p&gt;
+&lt;script&gt;
+function c(){let e=document.getElementById('e'),p=document.getElementById('p'),ek=e.value.includes('@')&amp;&amp;e.value.includes('.'),pk=p.value.length&gt;8;e.className=e.value?(ek?'ok':'bad'):'';p.className=p.value?(pk?'ok':'bad'):'';document.getElementById('m').textContent=ek&amp;&amp;pk?'OK':'Неверно'}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="t"><h2>10 — Корзина со скидкой 15%</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;10&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h3&gt;Корзина&lt;/h3&gt;
+&lt;p&gt;Ноутбук 45000₽ &lt;button onclick="a('Ноут',45000)"&gt;+&lt;/button&gt;&lt;/p&gt;
+&lt;p&gt;Мышь 1500₽ &lt;button onclick="a('Мышь',1500)"&gt;+&lt;/button&gt;&lt;/p&gt;
+&lt;p&gt;Клава 3500₽ &lt;button onclick="a('Клава',3500)"&gt;+&lt;/button&gt;&lt;/p&gt;
+&lt;pre id="r"&gt;&lt;/pre&gt;
+&lt;h4 id="t"&gt;Сумма: 0₽&lt;/h4&gt;
+&lt;script&gt;
+let cart=[];
+function a(n,p){let x=cart.find(i=&gt;i.n===n);x?x.q++:cart.push({n,p,q:1});render()}
+function render(){document.getElementById('r').textContent=JSON.stringify(cart);let s=cart.reduce((sum,i)=&gt;sum+i.p*i.q,0);let d=s&gt;5000?s*0.15:0;document.getElementById('t').textContent=`Сумма: ${s}₽ ${d?', скидка 15%: '+(s-d)+'₽':''}`}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="t"><h2>11 — Debounce</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;11&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h3&gt;Debounce (500ms)&lt;/h3&gt;
+&lt;input id="i" placeholder="Печатайте..."&gt;
+&lt;p&gt;Результат: &lt;span id="r"&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;script&gt;
+function debounce(fn,ms){let t;return(...a)=&gt;{clearTimeout(t);t=setTimeout(()=&gt;fn(...a),ms)}}
+let d=debounce(v=&gt;document.getElementById('r').textContent=v,500);
+document.getElementById('i').addEventListener('input',e=&gt;d(e.target.value));
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="t"><h2>12 — Объединение массивов без дубликатов по id</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;12&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h3&gt;Объединение без дубликатов (по id)&lt;/h3&gt;
+&lt;pre id="r"&gt;&lt;/pre&gt;
+&lt;script&gt;
+let a=[{id:1,name:'Иван'},{id:2,name:'Мария'},{id:3,name:'Петр'}];
+let b=[{id:2,name:'Мария'},{id:3,name:'Петр Обн.'},{id:4,name:'Анна'}];
+function merge(x,y){let m=new Map();[...x,...y].forEach(i=&gt;{if(!m.has(i.id))m.set(i.id,i)});return[...m.values()]}
+document.getElementById('r').textContent='A: '+JSON.stringify(a)+'\nB: '+JSON.stringify(b)+'\n\nРезультат:\n'+JSON.stringify(merge(a,b),null,2);
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="t"><h2>13 — Неактивность пользователя (10 сек)</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;13&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h3&gt;Неактивность (10 сек)&lt;/h3&gt;
+&lt;p&gt;Статус: &lt;span id="s"&gt;Активен&lt;/span&gt; | Осталось: &lt;span id="t"&gt;10&lt;/span&gt;с&lt;/p&gt;
+&lt;script&gt;
+let sec=10,ti;
+function r(){sec=10;document.getElementById('s').textContent='Активен';clearInterval(ti);ti=setInterval(t,1000)}
+function t(){sec--;document.getElementById('t').textContent=sec;if(sec&lt;=0){clearInterval(ti);alert('Неактивен!');document.getElementById('s').textContent='Неактивен'}}
+['click','keydown','mousemove'].forEach(e=&gt;document.addEventListener(e,r));r();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="t"><h2>14 — Валидатор пароля (длина, цифра, заглавная)</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;14&lt;/title&gt;&lt;style&gt;.ok{border-color:green}.bad{border-color:red}input{border:2px solid gray;padding:8px}&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h3&gt;Валидатор пароля&lt;/h3&gt;
+&lt;input id="p" placeholder="Пароль" oninput="c()" autocomplete="off"&gt;
+&lt;p id="r"&gt;&lt;/p&gt;
+&lt;script&gt;
+function c(){let v=document.getElementById('p'),l=v.value,ok=l.length&gt;=8&amp;&amp;/\d/.test(l)&amp;&amp;/[A-Z]/.test(l);v.className=!l?'':ok?'ok':'bad';document.getElementById('r').textContent=ok?'✅ Надёжный':l?'❌ Нужна длина&gt;=8, цифра, заглавная':''}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="t"><h2>15 — Поиск по имени ИЛИ категории</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;15&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h3&gt;Поиск по имени ИЛИ категории&lt;/h3&gt;
+&lt;input id="s" placeholder="Поиск..." oninput="r()"&gt;
+&lt;ul id="l"&gt;&lt;/ul&gt;
+&lt;script&gt;
+let items=[{name:'Ноутбук',cat:'Электроника'},{name:'Футболка',cat:'Одежда'},{name:'Смартфон',cat:'Электроника'},{name:'Книга',cat:'Книги'}];
+function search(arr,q){if(!q.trim())return arr;let l=q.toLowerCase();return arr.filter(i=&gt;i.name.toLowerCase().includes(l)||i.cat.toLowerCase().includes(l))}
+function r(){let q=document.getElementById('s').value;document.getElementById('l').innerHTML=search(items,q).map(i=&gt;`&lt;li&gt;${i.name} — ${i.cat}&lt;/li&gt;`).join('')}
+r();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="t"><h2>16 — Бесконечный список (скролл)</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;16&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h3&gt;Бесконечный список&lt;/h3&gt;
+&lt;div id="l"&gt;&lt;/div&gt;
+&lt;div id="s" style="height:1px"&gt;&lt;/div&gt;
+&lt;script&gt;
+let p=0;
+function load(){p++;for(let i=0;i&lt;10;i++)document.getElementById('l').innerHTML+=`&lt;p&gt;Элемент ${(p-1)*10+i+1}&lt;/p&gt;`}
+new IntersectionObserver(e=&gt;{if(e[0].isIntersecting)setTimeout(load,300)},{rootMargin:'100px'}).observe(document.getElementById('s'));
+load();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="t"><h2>17 — Таймер с цитатами (каждые 5 сек)</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;17&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h3 id="h"&gt;Нажмите Старт&lt;/h3&gt;
+&lt;button onclick="s()"&gt;Старт&lt;/button&gt;
+&lt;button onclick="t()"&gt;Стоп&lt;/button&gt;
+&lt;script&gt;
+let q=['Первый шаг — самый трудный','Знание — сила','Повторение — мать учения','Век живи — век учись','Терпение и труд всё перетрут'],i=0,ti;
+function s(){if(ti)return;ti=setInterval(()=&gt;{document.getElementById('h').textContent=q[i%q.length];i++},5000)}
+function t(){clearInterval(ti);ti=null}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="t"><h2>18 — Пагинация (по 5)</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;18&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h3&gt;Пагинация (по 5)&lt;/h3&gt;
+&lt;div id="l"&gt;&lt;/div&gt;
+&lt;button onclick="p(-1)"&gt;←&lt;/button&gt; &lt;span id="n"&gt;1&lt;/span&gt; &lt;button onclick="p(1)"&gt;→&lt;/button&gt;
+&lt;script&gt;
+let data=Array.from({length:23},(_,i)=&gt;`Элемент ${i+1}`),page=1;
+function render(){let s=(page-1)*5;document.getElementById('l').innerHTML=data.slice(s,s+5).map(d=&gt;`&lt;p&gt;${d}&lt;/p&gt;`).join('');document.getElementById('n').textContent=page}
+function p(d){let m=Math.ceil(data.length/5);if(page+d&gt;=1&amp;&amp;page+d&lt;=m){page+=d;render()}}
+render();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="t"><h2>19 — Анализ текста (символы и слова)</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;19&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h3&gt;Анализ текста&lt;/h3&gt;
+&lt;textarea id="t" rows="4" cols="40" oninput="a()"&gt;Привет мир! Это тест.&lt;/textarea&gt;
+&lt;p&gt;Символов: &lt;span id="c"&gt;0&lt;/span&gt; | Слов: &lt;span id="w"&gt;0&lt;/span&gt;&lt;/p&gt;
+&lt;script&gt;
+function a(){let t=document.getElementById('t').value;document.getElementById('c').textContent=t.length;document.getElementById('w').textContent=t.trim()?t.trim().split(/\s+/).length:0}
+a();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="t"><h2>20 — Преобразование в CamelCase</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;20&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h3&gt;CamelCase&lt;/h3&gt;
+&lt;input id="i" value="my-short-string" oninput="c()"&gt;
+&lt;p&gt;&lt;b id="r"&gt;myShortString&lt;/b&gt;&lt;/p&gt;
+&lt;script&gt;
+function c(){document.getElementById('r').textContent=document.getElementById('i').value.replace(/[-_\s]+(.)?/g,(_,c)=&gt;c?c.toUpperCase():'')||'(пусто)'}
+c();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="t"><h2>21 — Игра «Угадай число»</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;21&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h3&gt;Угадай число (1-100)&lt;/h3&gt;
+&lt;input id="g" type="number" min="1" max="100"&gt;
+&lt;button onclick="c()"&gt;Проверить&lt;/button&gt;
+&lt;p id="h"&gt;&lt;/p&gt;
+&lt;button onclick="n()"&gt;Новая игра&lt;/button&gt;
+&lt;script&gt;
+let s=Math.floor(Math.random()*100)+1;
+function c(){let g=parseInt(document.getElementById('g').value);document.getElementById('h').textContent=g===s?'Угадал!':g&lt;s?'Больше':'Меньше'}
+function n(){s=Math.floor(Math.random()*100)+1;document.getElementById('h').textContent='';document.getElementById('g').value=''}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="t"><h2>22 — Анимированный круг в месте клика</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;22&lt;/title&gt;&lt;style&gt;
+.c{position:fixed;width:50px;height:50px;border-radius:50%;background:red;pointer-events:none;transform:translate(-50%,-50%);animation:f 1s forwards}
+@keyframes f{to{opacity:0;transform:translate(-50%,-50%)scale(2)}}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h3&gt;Кликните — появится круг на 1 сек&lt;/h3&gt;
+&lt;script&gt;
+document.addEventListener('click',e=&gt;{let c=document.createElement('div');c.className='c';c.style.left=e.clientX+'px';c.style.top=e.clientY+'px';document.body.appendChild(c);setTimeout(()=&gt;c.remove(),1000)})
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="t"><h2>23 — Возраст по дате рождения</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;23&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h3&gt;Возраст по дате рождения&lt;/h3&gt;
+&lt;input type="date" id="b" onchange="c()"&gt;
+&lt;p&gt;Возраст: &lt;b id="r"&gt;&lt;/b&gt;&lt;/p&gt;
+&lt;script&gt;
+function c(){let b=new Date(document.getElementById('b').value);if(isNaN(b))return;let n=new Date(),a=n.getFullYear()-b.getFullYear(),m=n.getMonth()-b.getMonth();if(m&lt;0||(m===0&amp;&amp;n.getDate()&lt;b.getDate()))a--;document.getElementById('r').textContent=a+' лет'}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="t"><h2>24 — Выравнивание массива без .flat()</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;24&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h3&gt;Выравнивание массива (без .flat())&lt;/h3&gt;
+&lt;pre id="r"&gt;&lt;/pre&gt;
+&lt;script&gt;
+function flatten(arr){let r=[];arr.forEach(i=&gt;{Array.isArray(i)?r.push(...flatten(i)):r.push(i)});return r}
+let n=[1,[2,[3,4],5],6,[7,8]];
+document.getElementById('r').textContent='Было: '+JSON.stringify(n)+'\nСтало: '+JSON.stringify(flatten(n));
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="t"><h2>25 — Глубокое сравнение объектов</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;25&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h3&gt;Глубокое сравнение объектов&lt;/h3&gt;
+&lt;pre id="r"&gt;&lt;/pre&gt;
+&lt;script&gt;
+function deepEq(a,b){if(a===b)return true;if(typeof a!=='object'||typeof b!=='object'||a===null||b===null)return false;let ka=Object.keys(a),kb=Object.keys(b);if(ka.length!==kb.length)return false;return ka.every(k=&gt;kb.includes(k)&amp;&amp;deepEq(a[k],b[k]))}
+let o1={a:1,b:{c:2,d:[1,2,3]}},o2={a:1,b:{c:2,d:[1,2,3]}},o3={a:1,b:{c:2,d:[1,2,4]}};
+document.getElementById('r').textContent='o1===o2: '+deepEq(o1,o2)+'\no1===o3: '+deepEq(o1,o3);
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="t"><h2>26 — Progress Bar при скролле</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;26&lt;/title&gt;&lt;style&gt;
+#b{position:fixed;top:0;left:0;height:5px;background:red;width:0%}body{height:2000px}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;div id="b"&gt;&lt;/div&gt;
+&lt;h3&gt;Скролльте — полоска заполняется&lt;/h3&gt;
+&lt;script&gt;
+window.addEventListener('scroll',()=&gt;{let h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('b').style.width=window.scrollY/h*100+'%'})
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="t"><h2>27 — Тёмная/светлая тема (с сохранением)</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;27&lt;/title&gt;&lt;style&gt;
+.dark{background:#222;color:#fff}.light{background:#fff;color:#000}body{transition:.3s;padding:40px}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body id="b" class="light"&gt;
+&lt;h3&gt;Тема: &lt;span id="t"&gt;светлая&lt;/span&gt;&lt;/h3&gt;
+&lt;button onclick="tg()"&gt;Переключить&lt;/button&gt;
+&lt;script&gt;
+function tg(){let b=document.getElementById('b');b.className=b.className==='light'?'dark':'light';document.getElementById('t').textContent=b.className==='light'?'светлая':'тёмная';localStorage.setItem('theme',b.className)}
+let s=localStorage.getItem('theme');if(s){document.getElementById('b').className=s;document.getElementById('t').textContent=s==='light'?'светлая':'тёмная'}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="t"><h2>28 — Переключатель «В корзине / Купить»</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;28&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h3&gt;Переключатель&lt;/h3&gt;
+&lt;button id="btn" onclick="tg()"&gt;Купить&lt;/button&gt;
+&lt;p id="s"&gt;Не в корзине&lt;/p&gt;
+&lt;script&gt;
+let inCart=false,locked=false;
+function tg(){if(locked)return;inCart=!inCart;let b=document.getElementById('btn');b.textContent=inCart?'В корзине':'Купить';document.getElementById('s').textContent=inCart?'В корзине':'Не в корзине';locked=true;b.disabled=true;setTimeout(()=&gt;{locked=false;b.disabled=false},2000)}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="t"><h2>29 — Объект «Таймер» (start/stop/reset)</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;29&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h3&gt;Таймер: &lt;span id="d"&gt;0&lt;/span&gt;&lt;/h3&gt;
+&lt;button onclick="t.start()"&gt;Старт&lt;/button&gt;
+&lt;button onclick="t.stop()"&gt;Стоп&lt;/button&gt;
+&lt;button onclick="t.reset()"&gt;Сброс&lt;/button&gt;
+&lt;script&gt;
+let t={c:0,ti:null,el:document.getElementById('d'),start(){if(this.ti)return;this.ti=setInterval(()=&gt;{this.c++;this.el.textContent=this.c},1000)},stop(){clearInterval(this.ti);this.ti=null},reset(){this.stop();this.c=0;this.el.textContent=0}}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="t"><h2>30 — Сравнение объектов (ключи и значения)</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;30&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h3&gt;Сравнение объектов (ключи и значения)&lt;/h3&gt;
+&lt;button onclick="c()"&gt;Сравнить&lt;/button&gt;
+&lt;pre id="r"&gt;&lt;/pre&gt;
+&lt;script&gt;
+let a={name:'Иван',age:25,city:'Москва'},b={name:'Иван',age:30,city:'Москва'};
+function cmp(x,y){let k=[...new Set([...Object.keys(x),...Object.keys(y)])];return k.map(kk=&gt;({key:kk,a:x[kk],b:y[kk],match:x[kk]===y[kk]}))}
+function c(){let r=cmp(a,b);document.getElementById('r').textContent=r.map(i=&gt;`${i.key}: ${i.a} vs ${i.b} — ${i.match?'✅':'❌'}`).join('\n')}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
 
-<div class="card"><div class="num">01</div><h3>Параллакс / Появление при скролле</h3><a href="01-parallax.html">Открыть</a></div>
-<div class="card"><div class="num">02</div><h3>Градиентная рамка (border-image)</h3><a href="02-border-gradient.html">Открыть</a></div>
-<div class="card"><div class="num">03</div><h3>Адаптивное видео 16:9</h3><a href="03-video-preview.html">Открыть</a></div>
-<div class="card"><div class="num">04</div><h3>Размытие фона под модальным окном</h3><a href="04-blur-modal.html">Открыть</a></div>
-<div class="card"><div class="num">05</div><h3>Фильтр массива (>18) и сортировка</h3><a href="05-filter-sort.html">Открыть</a></div>
-<div class="card"><div class="num">06</div><h3>Подсчёт вхождений символов</h3><a href="06-char-count.html">Открыть</a></div>
-<div class="card"><div class="num">07</div><h3>Таймер обратного отсчёта 60→0</h3><a href="07-countdown.html">Открыть</a></div>
-<div class="card"><div class="num">08</div><h3>Поиск по списку в реальном времени</h3><a href="08-live-search.html">Открыть</a></div>
-<div class="card"><div class="num">09</div><h3>Валидация Email и пароля</h3><a href="09-validation.html">Открыть</a></div>
-<div class="card"><div class="num">10</div><h3>Корзина со скидкой 15%</h3><a href="10-cart.html">Открыть</a></div>
-<div class="card"><div class="num">11</div><h3>Debounce</h3><a href="11-debounce.html">Открыть</a></div>
-<div class="card"><div class="num">12</div><h3>Объединение массивов без дубликатов</h3><a href="12-merge-arrays.html">Открыть</a></div>
-<div class="card"><div class="num">13</div><h3>Неактивность пользователя (10 сек)</h3><a href="13-inactivity.html">Открыть</a></div>
-<div class="card"><div class="num">14</div><h3>Валидатор пароля</h3><a href="14-password-validator.html">Открыть</a></div>
-<div class="card"><div class="num">15</div><h3>Поиск по имени ИЛИ категории</h3><a href="15-search-multi.html">Открыть</a></div>
-<div class="card"><div class="num">16</div><h3>Бесконечный список (скролл)</h3><a href="16-infinite-scroll.html">Открыть</a></div>
-<div class="card"><div class="num">17</div><h3>Таймер с цитатами (5 сек)</h3><a href="17-quote-timer.html">Открыть</a></div>
-<div class="card"><div class="num">18</div><h3>Пагинация (по 5)</h3><a href="18-pagination.html">Открыть</a></div>
-<div class="card"><div class="num">19</div><h3>Анализ текста</h3><a href="19-text-analyzer.html">Открыть</a></div>
-<div class="card"><div class="num">20</div><h3>CamelCase</h3><a href="20-camelcase.html">Открыть</a></div>
-<div class="card"><div class="num">21</div><h3>Игра «Угадай число»</h3><a href="21-guess-number.html">Открыть</a></div>
-<div class="card"><div class="num">22</div><h3>Анимированный круг в месте клика</h3><a href="22-click-circle.html">Открыть</a></div>
-<div class="card"><div class="num">23</div><h3>Возраст по дате рождения</h3><a href="23-age-calculator.html">Открыть</a></div>
-<div class="card"><div class="num">24</div><h3>Выравнивание массива без .flat()</h3><a href="24-flatten-array.html">Открыть</a></div>
-<div class="card"><div class="num">25</div><h3>Глубокое сравнение объектов</h3><a href="25-deep-compare.html">Открыть</a></div>
-<div class="card"><div class="num">26</div><h3>Progress Bar при скролле</h3><a href="26-progress-bar.html">Открыть</a></div>
-<div class="card"><div class="num">27</div><h3>Тёмная/светлая тема</h3><a href="27-dark-theme.html">Открыть</a></div>
-<div class="card"><div class="num">28</div><h3>Переключатель «В корзине / Купить»</h3><a href="28-cart-toggle.html">Открыть</a></div>
-<div class="card"><div class="num">29</div><h3>Объект «Таймер» (start/stop/reset)</h3><a href="29-timer-object.html">Открыть</a></div>
-<div class="card"><div class="num">30</div><h3>Сравнение объектов (ключи и значения)</h3><a href="30-compare-objects.html">Открыть</a></div>
-
-</div>
 </body>
 </html>
